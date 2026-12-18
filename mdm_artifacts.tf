@@ -50,6 +50,7 @@ resource "zentral_mdm_artifact" "bootstrap-pkg" {
   install_during_setup_assistant = true
   requires = [
     zentral_mdm_artifact.monolith-default-enrollment.id,
+    zentral_mdm_artifact.turbo-settings.id,
     zentral_mdm_artifact.turbo-tcc.id,
     zentral_mdm_artifact.turbo-system-extension-policy.id,
   ]
