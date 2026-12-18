@@ -27,12 +27,7 @@ resource "zentral_monolith_manifest_catalog" "default-production" {
 }
 
 # enrollment packages
-
-resource "zentral_monolith_manifest_enrollment_package" "munki" {
-  manifest_id   = zentral_monolith_manifest.default.id
-  enrollment_id = zentral_munki_enrollment.default.id
-  builder       = "zentral.contrib.munki.osx_package.builder.MunkiZentralEnrollPkgBuilder"
-}
+# No Munki enrollment package: Turbo enrolls Munki (see turbo_configurations.tf).
 
 resource "zentral_monolith_manifest_enrollment_package" "osquery" {
   manifest_id   = zentral_monolith_manifest.default.id

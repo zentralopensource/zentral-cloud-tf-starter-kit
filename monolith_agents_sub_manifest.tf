@@ -19,10 +19,24 @@ resource "zentral_monolith_sub_manifest_pkg_info" "osquery" {
   pkg_info_name   = "osquery"
 }
 
+resource "zentral_monolith_sub_manifest_pkg_info" "macadmins-extension" {
+  sub_manifest_id = zentral_monolith_sub_manifest.agents.id
+  key             = "managed_installs"
+  pkg_info_name   = "macadmins_extension"
+}
+
 # santa
 
 resource "zentral_monolith_sub_manifest_pkg_info" "santa" {
   sub_manifest_id = zentral_monolith_sub_manifest.agents.id
   key             = "managed_installs"
   pkg_info_name   = "santa"
+}
+
+# turbo
+
+resource "zentral_monolith_sub_manifest_pkg_info" "turbo" {
+  sub_manifest_id = zentral_monolith_sub_manifest.agents.id
+  key             = "managed_installs"
+  pkg_info_name   = "Turbo"
 }

@@ -37,3 +37,10 @@ EOQ
   ]
   platforms = ["darwin"]
 }
+
+# packs
+
+resource "zentral_osquery_configuration_pack" "default-compliance-checks" {
+  configuration_id = zentral_osquery_configuration.default.id
+  pack_id          = zentral_osquery_pack.compliance-checks.id
+}

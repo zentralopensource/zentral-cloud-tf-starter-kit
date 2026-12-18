@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadScope</key>
+	<string>System</string>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadType</key>
+			<string>com.apple.system-extension-policy</string>
+			<key>AllowUserOverrides</key>
+			<true/>
+			<key>AllowedSystemExtensions</key>
+			<dict>
+				<key>WQ28ZDJ49Y</key>
+				<array>
+					<string>com.zentral.turbo.security</string>
+				</array>
+			</dict>
+			<key>AllowedSystemExtensionTypes</key>
+			<dict>
+				<key>WQ28ZDJ49Y</key>
+				<array>
+					<string>EndpointSecurityExtension</string>
+				</array>
+			</dict>
+			<key>NonRemovableSystemExtensions</key>
+			<dict>
+				<key>WQ28ZDJ49Y</key>
+				<array>
+					<string>com.zentral.turbo.security</string>
+				</array>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>System Extensions</string>
+			<key>PayloadOrganization</key>
+			<string>Zentral Cloud</string>
+			<key>PayloadIdentifier</key>
+			<string>cloud.zentral.turbo.system-extension-policy.0</string>
+			<key>PayloadUUID</key>
+			<string>3EC9CDDD-2666-46B6-B117-C938DA6BFF65</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDisplayName</key>
+	<string>Turbo sysext settings</string>
+	<key>PayloadDescription</key>
+	<string>Configures your Mac to automatically enable Turbo's EndpointSecurityExtension</string>
+	<key>PayloadOrganization</key>
+	<string>Zentral Cloud</string>
+	<key>PayloadIdentifier</key>
+	<string>cloud.zentral.turbo.system-extension-policy</string>
+	<key>PayloadUUID</key>
+	<string>6BF5DDF5-EB76-4D2F-96F7-700B2B4A16F7</string>
+	<key>PayloadRemovalDisallowed</key>
+	<true/>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>
