@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>BaseURL</key>
+			<string>https://${fqdn}</string>
+			<key>DefaultTaskInterval</key>
+			<integer>720</integer>
+			<key>EnrollmentSecret</key>
+			<string>${turbo_enrollment_secret}</string>
+			<key>ManagedAgents</key>
+			<dict>
+				<key>munki</key>
+				<dict>
+					<key>EnrollmentSecret</key>
+					<string>${munki_enrollment_secret}</string>
+				</dict>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>Zentral Turbo settings</string>
+			<key>PayloadIdentifier</key>
+			<string>cloud.zentral.turbo.settings.0</string>
+			<key>PayloadOrganization</key>
+			<string>Zentral Cloud</string>
+			<key>PayloadType</key>
+			<string>com.zentral.turbo</string>
+			<key>PayloadUUID</key>
+			<string>49DF9CD4-BAD6-41A2-85FB-2606D3147A7E</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Settings for the Zentral Turbo agent</string>
+	<key>PayloadDisplayName</key>
+	<string>Zentral Turbo settings</string>
+	<key>PayloadIdentifier</key>
+	<string>cloud.zentral.turbo.settings</string>
+	<key>PayloadOrganization</key>
+	<string>Zentral Cloud</string>
+	<key>PayloadScope</key>
+	<string>System</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>5BDAFB83-3AF6-4016-ABE4-45A927F5A262</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/
-DTDs/PropertyList-1.0.dtd">
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
 	<key>PayloadType</key>
@@ -40,6 +39,14 @@ DTDs/PropertyList-1.0.dtd">
 				</dict>
 				<dict>
 					<key>Comment</key>
+					<string>Zentral launch daemons - Turbo</string>
+					<key>RuleType</key>
+					<string>LabelPrefix</string>
+					<key>RuleValue</key>
+					<string>com.zentral.</string>
+				</dict>
+				<dict>
+					<key>Comment</key>
 					<string>Zentral launch daemons - legacy</string>
 					<key>RuleType</key>
 					<string>LabelPrefix</string>
@@ -69,6 +76,14 @@ DTDs/PropertyList-1.0.dtd">
 					<string>TeamIdentifier</string>
 					<key>RuleValue</key>
 					<string>T4SK8ZXCXG</string>
+				</dict>
+				<dict>
+					<key>Comment</key>
+					<string>Turbo - Zentral Pro Services GmbH</string>
+					<key>RuleType</key>
+					<string>TeamIdentifier</string>
+					<key>RuleValue</key>
+					<string>WQ28ZDJ49Y</string>
 				</dict>
 			</array>
 			<key>PayloadDisplayName</key>

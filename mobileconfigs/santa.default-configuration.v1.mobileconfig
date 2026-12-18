@@ -139,6 +139,8 @@
                 <false/>
                 <key>EnableSilentMode</key>
                 <true/>
+                <key>RuleType</key>
+                <string>PathsWithAllowedProcesses</string>
               </dict>
               <key>Processes</key>
               <array>
@@ -172,6 +174,271 @@
                   <string>com.apple.installer</string>
                   <key>PlatformBinary</key>
                   <true/>
+                </dict>
+              </array>
+            </dict>
+            <!-- https://northpole.dev/cookbook/faa/#slack-cookies -->
+            <key>SlackCookies</key>
+            <dict>
+              <key>Paths</key>
+              <array>
+                <dict>
+                  <key>Path</key>
+                  <string>/Users/*/Library/Application Support/Slack/Cookies</string>
+                  <key>IsPrefix</key>
+                  <true/>
+                </dict>
+                <dict>
+                  <key>Path</key>
+                  <string>/Users/*/Library/Application Support/Slack/StaleCookies</string>
+                  <key>IsPrefix</key>
+                  <true/>
+                </dict>
+                <dict>
+                  <key>Path</key>
+                  <string>/Users/*/Library/Containers/com.tinyspeck.slackmacgap/Data/Library/Application Support/Slack/Cookies</string>
+                  <key>IsPrefix</key>
+                  <true/>
+                </dict>
+                <dict>
+                  <key>Path</key>
+                  <string>/Users/*/Library/Containers/com.tinyspeck.slackmacgap/Data/Library/Application Support/Slack/StaleCookies</string>
+                  <key>IsPrefix</key>
+                  <true/>
+                </dict>
+              </array>
+              <key>Options</key>
+              <dict>
+                <key>AllowReadAccess</key>
+                <false/>
+                <key>AuditOnly</key>
+                <false/>
+                <key>RuleType</key>
+                <string>PathsWithAllowedProcesses</string>
+              </dict>
+              <key>Processes</key>
+              <array>
+                <dict>
+                  <key>SigningID</key>
+                  <string>com.tinyspeck.slackmacgap*</string>
+                  <key>TeamID</key>
+                  <string>BQR82RBBHL</string>
+                </dict>
+                <dict>
+                  <key>SigningID</key>
+                  <string>com.apple.mdworker_shared</string>
+                  <key>PlatformBinary</key>
+                  <true/>
+                </dict>
+              </array>
+            </dict>
+            <!-- Audit rules: nothing is blocked and the user is not notified (AuditOnly + EnableSilentMode). -->
+            <!-- Santa sends an event to Zentral when a process that is not listed in Processes accesses the paths. -->
+            <!-- https://northpole.dev/configuration/faa -->
+            <!-- Credential theft: reads and writes of the keychain files by processes that are not Apple binaries. -->
+            <key>Keychains</key>
+            <dict>
+              <key>Paths</key>
+              <array>
+                <dict>
+                  <key>Path</key>
+                  <string>/Users/*/Library/Keychains/</string>
+                  <key>IsPrefix</key>
+                  <true/>
+                </dict>
+                <dict>
+                  <key>Path</key>
+                  <string>/Library/Keychains/</string>
+                  <key>IsPrefix</key>
+                  <true/>
+                </dict>
+              </array>
+              <key>Options</key>
+              <dict>
+                <key>AllowReadAccess</key>
+                <false/>
+                <key>AuditOnly</key>
+                <true/>
+                <key>EnableSilentMode</key>
+                <true/>
+                <key>RuleType</key>
+                <string>PathsWithAllowedProcesses</string>
+              </dict>
+              <key>Processes</key>
+              <array>
+                <dict>
+                  <key>PlatformBinary</key>
+                  <true/>
+                </dict>
+              </array>
+            </dict>
+            <!-- Credential theft: reads and writes of the SSH folders by processes that are not Apple binaries. -->
+            <key>SSHFolder</key>
+            <dict>
+              <key>Paths</key>
+              <array>
+                <dict>
+                  <key>Path</key>
+                  <string>/Users/*/.ssh/</string>
+                  <key>IsPrefix</key>
+                  <true/>
+                </dict>
+              </array>
+              <key>Options</key>
+              <dict>
+                <key>AllowReadAccess</key>
+                <false/>
+                <key>AuditOnly</key>
+                <true/>
+                <key>EnableSilentMode</key>
+                <true/>
+                <key>RuleType</key>
+                <string>PathsWithAllowedProcesses</string>
+              </dict>
+              <key>Processes</key>
+              <array>
+                <dict>
+                  <key>PlatformBinary</key>
+                  <true/>
+                </dict>
+              </array>
+            </dict>
+            <!-- Agent tampering: writes only (AllowReadAccess), the agent that owns the files is not logged. -->
+            <!-- Munki code -->
+            <key>MunkiInstall</key>
+            <dict>
+              <key>Paths</key>
+              <array>
+                <dict>
+                  <key>Path</key>
+                  <string>/usr/local/munki/</string>
+                  <key>IsPrefix</key>
+                  <true/>
+                </dict>
+              </array>
+              <key>Options</key>
+              <dict>
+                <key>AllowReadAccess</key>
+                <true/>
+                <key>AuditOnly</key>
+                <true/>
+                <key>EnableSilentMode</key>
+                <true/>
+                <key>RuleType</key>
+                <string>PathsWithAllowedProcesses</string>
+              </dict>
+              <key>Processes</key>
+              <array>
+                <!-- Munki (Mac Admins Open Source) -->
+                <dict>
+                  <key>TeamID</key>
+                  <string>T4SK8ZXCXG</string>
+                </dict>
+              </array>
+            </dict>
+            <!-- Munki reports, catalogs, manifests, cache, logs and application usage database -->
+            <key>ManagedInstalls</key>
+            <dict>
+              <key>Paths</key>
+              <array>
+                <dict>
+                  <key>Path</key>
+                  <string>/Library/Managed Installs/</string>
+                  <key>IsPrefix</key>
+                  <true/>
+                </dict>
+              </array>
+              <key>Options</key>
+              <dict>
+                <key>AllowReadAccess</key>
+                <true/>
+                <key>AuditOnly</key>
+                <true/>
+                <key>EnableSilentMode</key>
+                <true/>
+                <key>RuleType</key>
+                <string>PathsWithAllowedProcesses</string>
+              </dict>
+              <key>Processes</key>
+              <array>
+                <!-- Munki (Mac Admins Open Source) -->
+                <dict>
+                  <key>TeamID</key>
+                  <string>T4SK8ZXCXG</string>
+                </dict>
+              </array>
+            </dict>
+            <!-- Zentral files of Munki and osquery: enrollments, Munki job details and facts, osquery database -->
+            <key>ZentralLocal</key>
+            <dict>
+              <key>Paths</key>
+              <array>
+                <dict>
+                  <key>Path</key>
+                  <string>/usr/local/zentral/</string>
+                  <key>IsPrefix</key>
+                  <true/>
+                </dict>
+              </array>
+              <key>Options</key>
+              <dict>
+                <key>AllowReadAccess</key>
+                <true/>
+                <key>AuditOnly</key>
+                <true/>
+                <key>EnableSilentMode</key>
+                <true/>
+                <key>RuleType</key>
+                <string>PathsWithAllowedProcesses</string>
+              </dict>
+              <key>Processes</key>
+              <array>
+                <!-- osquery -->
+                <dict>
+                  <key>TeamID</key>
+                  <string>3522FA9PXF</string>
+                </dict>
+                <!-- Munki (Mac Admins Open Source), runs the Zentral Munki scripts -->
+                <dict>
+                  <key>TeamID</key>
+                  <string>T4SK8ZXCXG</string>
+                </dict>
+                <!-- Turbo (Zentral Pro Services GmbH), enrolls Munki -->
+                <dict>
+                  <key>TeamID</key>
+                  <string>WQ28ZDJ49Y</string>
+                </dict>
+              </array>
+            </dict>
+            <!-- Turbo app, with its Endpoint Security system extension -->
+            <key>TurboApp</key>
+            <dict>
+              <key>Paths</key>
+              <array>
+                <dict>
+                  <key>Path</key>
+                  <string>/Applications/Turbo.app/</string>
+                  <key>IsPrefix</key>
+                  <true/>
+                </dict>
+              </array>
+              <key>Options</key>
+              <dict>
+                <key>AllowReadAccess</key>
+                <true/>
+                <key>AuditOnly</key>
+                <true/>
+                <key>EnableSilentMode</key>
+                <true/>
+                <key>RuleType</key>
+                <string>PathsWithAllowedProcesses</string>
+              </dict>
+              <key>Processes</key>
+              <array>
+                <!-- Turbo (Zentral Pro Services GmbH) -->
+                <dict>
+                  <key>TeamID</key>
+                  <string>WQ28ZDJ49Y</string>
                 </dict>
               </array>
             </dict>
