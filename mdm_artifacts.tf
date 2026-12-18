@@ -38,6 +38,9 @@ resource "zentral_mdm_profile" "managedsoftwareupdate-tcc-1" {
 
 # Bootstrap package
 
+# During Setup Assistant, the artifacts that the bootstrap package requires are
+# installed before it, so that the agents start with their profiles in place.
+
 resource "zentral_mdm_artifact" "bootstrap-pkg" {
   name                           = "Monolith - Bootstrap package"
   type                           = "Enterprise App"
@@ -45,7 +48,11 @@ resource "zentral_mdm_artifact" "bootstrap-pkg" {
   platforms                      = ["macOS"]
   auto_update                    = false
   install_during_setup_assistant = true
-  requires                       = [zentral_mdm_artifact.monolith-default-enrollment.id]
+  requires = [
+    zentral_mdm_artifact.monolith-default-enrollment.id,
+    zentral_mdm_artifact.turbo-tcc.id,
+    zentral_mdm_artifact.turbo-system-extension-policy.id,
+  ]
 }
 
 resource "zentral_mdm_enterprise_app" "bootstrap-pkg-2024-001" {
